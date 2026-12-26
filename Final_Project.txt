@@ -1,0 +1,616 @@
+mysql> Use FinalDB;
+Database changed
+mysql> -- 1
+mysql> create table Student(
+    ->   StudentID int primary key,
+    ->   FirstName varchar (50),
+    ->   LastName varchar (50),
+    ->   Email varchar (50),
+    ->   BirthDate date,
+    ->   EnrollmentDate date
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql>
+mysql> -- 2
+mysql> create table Deparments(
+    ->   DepartmentID int primary key,
+    ->   DeparmentName varchar (50)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> -- 3
+mysql> create table Courses(
+    ->   CourseID int primary key,
+    ->   CourseName varchar (50),
+    ->   DepartmentID int,
+    ->   Credits int,
+    ->   foreign key(DepartmentID)
+    ->   references Deparments(DepartmentID)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
+mysql> -- 4
+mysql> create table Instructors(
+    ->   InstructorId int primary key,
+    ->   FirstName varchar (50),
+    ->   LastName varchar (50),
+    ->   Email varchar (50),
+    ->   DepartmentID int,
+    ->   Salary DECIMAL(10,2),
+    ->   foreign key(DepartmentID)
+    ->   references Deparments(DepartmentID)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql>
+mysql> -- 5
+mysql> create table Enrollments(
+    ->   EnrollmentID int primary key,
+    ->   StudentID int,
+    ->   CourseID int,
+    ->   EnrollmentDate date,
+    ->   foreign key (StudentID)
+    ->   references Student(StudentID),
+    ->   foreign key(CourseID)
+    ->   references Courses(CourseID)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql>
+mysql> -- insert Records in all tables
+mysql>
+mysql> INSERT INTO Student VALUES
+    -> (1, 'Aarav', 'Trivedi', 'aarav@gmail.com', '2002-05-15', '2021-06-10'),
+    -> (2, 'Kiara', 'Vyas', 'kiara@gmail.com', '2003-08-20', '2022-07-15'),
+    -> (3, 'Devansh', 'Parmar', 'devansh@gmail.com', '2001-03-12', '2020-06-20'),
+    -> (4, 'Aadhya', 'Chauhan', 'aadhya@gmail.com', '2004-11-25', '2023-07-10'),
+    -> (5, 'Reyansh', 'Solanki', 'reyansh@gmail.com', '2002-01-18', '2021-08-05'),
+    -> (6, 'Myra', 'Gohil', 'myra@gmail.com', '2003-09-14', '2022-06-12'),
+    -> (7, 'Ishaan', 'Rathod', 'ishaan@gmail.com', '2001-12-30', '2020-07-18'),
+    -> (8, 'Anvika', 'Prajapati', 'anvika@gmail.com', '2004-04-22', '2023-08-01'),
+    -> (9, 'Vihaan', 'Desai', 'vihaan@gmail.com', '2002-02-10', '2021-06-25'),
+    -> (10, 'Saanvi', 'Brahmbhatt', 'saanvi@gmail.com', '2003-06-16', '2022-08-10');
+Query OK, 10 rows affected (0.02 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO Deparments VALUES
+    -> (1, 'Computer Science'),
+    -> (2, 'Mathematics'),
+    -> (3, 'Information Technology'),
+    -> (4, 'Physics');
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql> INSERT INTO Courses VALUES
+    -> (101, 'Introduction to SQL', 1, 3),
+    -> (102, 'Data Structures', 1, 4),
+    -> (103, 'Python Programming', 1, 3),
+    -> (104, 'Database Management', 3, 4),
+    -> (105, 'Calculus', 2, 3),
+    -> (106, 'Linear Algebra', 2, 4),
+    -> (107, 'Web Development', 3, 3),
+    -> (108, 'Statistics', 2, 3);
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql> INSERT INTO Instructors VALUES
+    -> (1, 'Nirav', 'Shah', 'nirav@gmail.com', 1, 65000),
+    -> (2, 'Mitali', 'Joshi', 'mitali@gmail.com', 1, 75000),
+    -> (3, 'Harshil', 'Mehta', 'harshil@gmail.com', 2, 55000),
+    -> (4, 'Krupa', 'Patel', 'krupa@gmail.com', 3, 60000),
+    -> (5, 'Yashvi', 'Thakkar', 'yashvi@gmail.com', 4, 50000);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO Enrollments VALUES
+    -> (1, 1, 101, '2021-07-01'),
+    -> (2, 2, 101, '2022-08-01'),
+    -> (3, 3, 101, '2020-07-01'),
+    -> (4, 4, 102, '2023-08-01'),
+    -> (5, 5, 102, '2021-08-10'),
+    -> (6, 6, 102, '2022-07-15'),
+    -> (7, 7, 103, '2020-08-01'),
+    -> (8, 8, 103, '2023-08-10'),
+    -> (9, 9, 104, '2021-07-20'),
+    -> (10, 10, 104, '2022-08-15'),
+    -> (11, 1, 102, '2021-07-05'),
+    -> (12, 2, 103, '2022-08-05'),
+    -> (13, 3, 104, '2020-07-10'),
+    -> (14, 5, 101, '2021-08-15'),
+    -> (15, 6, 101, '2022-07-20'),
+    -> (16, 7, 101, '2020-08-05'),
+    -> (17, 9, 101, '2021-07-25'),
+    -> (18, 10, 101, '2022-08-20'),
+    -> (19, 4, 105, '2023-08-15'),
+    -> (20, 8, 106, '2023-08-20'),
+    -> (21, 1, 105, '2021-07-10'),
+    -> (22, 2, 106, '2022-08-10'),
+    -> (23, 3, 107, '2020-07-15'),
+    -> (24, 5, 108, '2021-08-20');
+Query OK, 24 rows affected (0.01 sec)
+Records: 24  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> -- 1 Query
+mysql> -- Student table CRUD OP
+mysql> INSERT INTO Student VALUES(11, 'Drashti', 'Vadukul', 'Dasu@gmail.com', '2002-07-15', '2021-05-10');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> update Student set FirstName = "Dasu" where StudentID = 11;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from Student where StudentID = 11;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from Student;
++-----------+-----------+------------+-------------------+------------+----------------+
+| StudentID | FirstName | LastName   | Email             | BirthDate  | EnrollmentDate |
++-----------+-----------+------------+-------------------+------------+----------------+
+|         1 | Aarav     | Trivedi    | aarav@gmail.com   | 2002-05-15 | 2021-06-10     |
+|         2 | Kiara     | Vyas       | kiara@gmail.com   | 2003-08-20 | 2022-07-15     |
+|         3 | Devansh   | Parmar     | devansh@gmail.com | 2001-03-12 | 2020-06-20     |
+|         4 | Aadhya    | Chauhan    | aadhya@gmail.com  | 2004-11-25 | 2023-07-10     |
+|         5 | Reyansh   | Solanki    | reyansh@gmail.com | 2002-01-18 | 2021-08-05     |
+|         6 | Myra      | Gohil      | myra@gmail.com    | 2003-09-14 | 2022-06-12     |
+|         7 | Ishaan    | Rathod     | ishaan@gmail.com  | 2001-12-30 | 2020-07-18     |
+|         8 | Anvika    | Prajapati  | anvika@gmail.com  | 2004-04-22 | 2023-08-01     |
+|         9 | Vihaan    | Desai      | vihaan@gmail.com  | 2002-02-10 | 2021-06-25     |
+|        10 | Saanvi    | Brahmbhatt | saanvi@gmail.com  | 2003-06-16 | 2022-08-10     |
++-----------+-----------+------------+-------------------+------------+----------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Deparments table CRUD OP
+mysql> INSERT INTO Deparments VALUES(5, 'Sales');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> update Deparments set DeparmentName = "IT" where DepartmentID = 5;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from Deparments where DepartmentID = 5;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from Deparments;
++--------------+------------------------+
+| DepartmentID | DeparmentName          |
++--------------+------------------------+
+|            1 | Computer Science       |
+|            2 | Mathematics            |
+|            3 | Information Technology |
+|            4 | Physics                |
++--------------+------------------------+
+4 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Courses table CRUD OP
+mysql> INSERT INTO Courses VALUES(110, 'AI/Ml', 3, 1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> update Courses set CourseName = "Data Science" where CourseID = 110;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from Courses where CourseID = 110;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from Courses;
++----------+---------------------+--------------+---------+
+| CourseID | CourseName          | DepartmentID | Credits |
++----------+---------------------+--------------+---------+
+|      101 | Introduction to SQL |            1 |       3 |
+|      102 | Data Structures     |            1 |       4 |
+|      103 | Python Programming  |            1 |       3 |
+|      104 | Database Management |            3 |       4 |
+|      105 | Calculus            |            2 |       3 |
+|      106 | Linear Algebra      |            2 |       4 |
+|      107 | Web Development     |            3 |       3 |
+|      108 | Statistics          |            2 |       3 |
++----------+---------------------+--------------+---------+
+8 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Instructors table CRUD OP
+mysql> INSERT INTO Instructors VALUES(6, 'Nandish', 'Vadukul', 'nandish@gmail.com', 3,25000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> update Instructors set FirstName = "kavya" where InstructorId = 6;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from Instructors where InstructorId = 6;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from Instructors;
++--------------+-----------+----------+-------------------+--------------+----------+
+| InstructorId | FirstName | LastName | Email             | DepartmentID | Salary   |
++--------------+-----------+----------+-------------------+--------------+----------+
+|            1 | Nirav     | Shah     | nirav@gmail.com   |            1 | 65000.00 |
+|            2 | Mitali    | Joshi    | mitali@gmail.com  |            1 | 75000.00 |
+|            3 | Harshil   | Mehta    | harshil@gmail.com |            2 | 55000.00 |
+|            4 | Krupa     | Patel    | krupa@gmail.com   |            3 | 60000.00 |
+|            5 | Yashvi    | Thakkar  | yashvi@gmail.com  |            4 | 50000.00 |
++--------------+-----------+----------+-------------------+--------------+----------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- Enrollments table CRUD OP
+mysql> INSERT INTO Enrollments VALUES(25, 1, 104, '2021-06-01');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> update Enrollments set CourseID = 102 where EnrollmentID = 25;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> delete from Enrollments where EnrollmentID = 25;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from Enrollments;
++--------------+-----------+----------+----------------+
+| EnrollmentID | StudentID | CourseID | EnrollmentDate |
++--------------+-----------+----------+----------------+
+|            1 |         1 |      101 | 2021-07-01     |
+|            2 |         2 |      101 | 2022-08-01     |
+|            3 |         3 |      101 | 2020-07-01     |
+|            4 |         4 |      102 | 2023-08-01     |
+|            5 |         5 |      102 | 2021-08-10     |
+|            6 |         6 |      102 | 2022-07-15     |
+|            7 |         7 |      103 | 2020-08-01     |
+|            8 |         8 |      103 | 2023-08-10     |
+|            9 |         9 |      104 | 2021-07-20     |
+|           10 |        10 |      104 | 2022-08-15     |
+|           11 |         1 |      102 | 2021-07-05     |
+|           12 |         2 |      103 | 2022-08-05     |
+|           13 |         3 |      104 | 2020-07-10     |
+|           14 |         5 |      101 | 2021-08-15     |
+|           15 |         6 |      101 | 2022-07-20     |
+|           16 |         7 |      101 | 2020-08-05     |
+|           17 |         9 |      101 | 2021-07-25     |
+|           18 |        10 |      101 | 2022-08-20     |
+|           19 |         4 |      105 | 2023-08-15     |
+|           20 |         8 |      106 | 2023-08-20     |
+|           21 |         1 |      105 | 2021-07-10     |
+|           22 |         2 |      106 | 2022-08-10     |
+|           23 |         3 |      107 | 2020-07-15     |
+|           24 |         5 |      108 | 2021-08-20     |
++--------------+-----------+----------+----------------+
+24 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 2 Query
+mysql> select * from Student
+    -> where year(EnrollmentDate)>2022;
++-----------+-----------+-----------+------------------+------------+----------------+
+| StudentID | FirstName | LastName  | Email            | BirthDate  | EnrollmentDate |
++-----------+-----------+-----------+------------------+------------+----------------+
+|         4 | Aadhya    | Chauhan   | aadhya@gmail.com | 2004-11-25 | 2023-07-10     |
+|         8 | Anvika    | Prajapati | anvika@gmail.com | 2004-04-22 | 2023-08-01     |
++-----------+-----------+-----------+------------------+------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 3 Query
+mysql> select Courses.CourseName ,Deparments.DeparmentName
+    -> from Courses
+    -> inner join Deparments
+    -> on Deparments.DepartmentID = Courses.DepartmentID
+    -> where Deparments.DeparmentName = "Mathematics"
+    -> limit 5;
++----------------+---------------+
+| CourseName     | DeparmentName |
++----------------+---------------+
+| Calculus       | Mathematics   |
+| Linear Algebra | Mathematics   |
+| Statistics     | Mathematics   |
++----------------+---------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 4 Query
+mysql> select CourseID, count(StudentID) as TotalStudents
+    -> from Enrollments
+    -> group by CourseID
+    -> having Count(StudentID) > 5;
++----------+---------------+
+| CourseID | TotalStudents |
++----------+---------------+
+|      101 |             8 |
++----------+---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 5 Query
+mysql> select Student.StudentID,Student.FirstName,Student.LastName
+    -> from Student
+    -> inner join Enrollments
+    -> on Student.StudentID = Enrollments.StudentID
+    -> inner join Courses
+    -> on Enrollments.CourseID = Courses.CourseID
+    -> where Courses.CourseName in ("Introduction to SQL","Data Structures")
+    -> group by Student.StudentID,Student.FirstName,Student.LastName
+    -> having count(distinct CourseName) = 2;
++-----------+-----------+----------+
+| StudentID | FirstName | LastName |
++-----------+-----------+----------+
+|         1 | Aarav     | Trivedi  |
+|         5 | Reyansh   | Solanki  |
+|         6 | Myra      | Gohil    |
++-----------+-----------+----------+
+3 rows in set (0.01 sec)
+
+mysql>
+mysql> -- 6 Query
+mysql> select distinct Student.StudentID,Student.FirstName,Student.LastName
+    -> from Student
+    -> inner join Enrollments
+    -> on Student.StudentID = Enrollments.StudentID
+    -> inner join Courses
+    -> on Enrollments.CourseID = Courses.CourseID
+    -> where Courses.CourseName in ("Introduction to SQL","Data Structures");
++-----------+-----------+------------+
+| StudentID | FirstName | LastName   |
++-----------+-----------+------------+
+|         1 | Aarav     | Trivedi    |
+|         2 | Kiara     | Vyas       |
+|         3 | Devansh   | Parmar     |
+|         5 | Reyansh   | Solanki    |
+|         6 | Myra      | Gohil      |
+|         7 | Ishaan    | Rathod     |
+|         9 | Vihaan    | Desai      |
+|        10 | Saanvi    | Brahmbhatt |
+|         4 | Aadhya    | Chauhan    |
++-----------+-----------+------------+
+9 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 7 Query
+mysql> select avg(Credits) as AvaregeCredits
+    -> from Courses;
++----------------+
+| AvaregeCredits |
++----------------+
+|         3.3750 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 8 Query
+mysql> select max(Salary) as MaximumSalary
+    -> from Instructors
+    -> inner join Deparments
+    -> on Instructors.DepartmentID = Deparments.DepartmentID
+    -> where Deparments.DeparmentName = ("Computer Science");
++---------------+
+| MaximumSalary |
++---------------+
+|      75000.00 |
++---------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> -- 9 Query
+mysql> select Deparments.DeparmentName,
+    -> count(distinct Enrollments.StudentID) as TotalStudents
+    -> from Deparments
+    -> inner join Courses
+    -> on Deparments.DepartmentID = Courses.DepartmentID
+    -> inner join Enrollments
+    -> on Courses.CourseID = Enrollments.CourseID
+    -> group by Deparments.DepartmentID, Deparments.DeparmentName;
++------------------------+---------------+
+| DeparmentName          | TotalStudents |
++------------------------+---------------+
+| Computer Science       |            10 |
+| Mathematics            |             5 |
+| Information Technology |             3 |
++------------------------+---------------+
+3 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 10 Query
+mysql> select Student.StudentID,Student.FirstName,Courses.CourseName
+    -> from Student
+    -> inner join Enrollments
+    -> on Enrollments.StudentID = Student.StudentID
+    -> inner join Courses
+    -> on Courses.CourseID = Enrollments.CourseID;
++-----------+-----------+---------------------+
+| StudentID | FirstName | CourseName          |
++-----------+-----------+---------------------+
+|         1 | Aarav     | Introduction to SQL |
+|         2 | Kiara     | Introduction to SQL |
+|         3 | Devansh   | Introduction to SQL |
+|         5 | Reyansh   | Introduction to SQL |
+|         6 | Myra      | Introduction to SQL |
+|         7 | Ishaan    | Introduction to SQL |
+|         9 | Vihaan    | Introduction to SQL |
+|        10 | Saanvi    | Introduction to SQL |
+|         4 | Aadhya    | Data Structures     |
+|         5 | Reyansh   | Data Structures     |
+|         6 | Myra      | Data Structures     |
+|         1 | Aarav     | Data Structures     |
+|         7 | Ishaan    | Python Programming  |
+|         8 | Anvika    | Python Programming  |
+|         2 | Kiara     | Python Programming  |
+|         9 | Vihaan    | Database Management |
+|        10 | Saanvi    | Database Management |
+|         3 | Devansh   | Database Management |
+|         4 | Aadhya    | Calculus            |
+|         1 | Aarav     | Calculus            |
+|         8 | Anvika    | Linear Algebra      |
+|         2 | Kiara     | Linear Algebra      |
+|         3 | Devansh   | Web Development     |
+|         5 | Reyansh   | Statistics          |
++-----------+-----------+---------------------+
+24 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 11 Query
+mysql> SELECT Student.StudentID, Student.FirstName, Courses.CourseName
+    -> FROM Student
+    -> LEFT JOIN Enrollments
+    -> ON Student.StudentID = Enrollments.StudentID
+    -> LEFT JOIN Courses
+    -> ON Enrollments.CourseID = Courses.CourseID;
++-----------+-----------+---------------------+
+| StudentID | FirstName | CourseName          |
++-----------+-----------+---------------------+
+|         1 | Aarav     | Introduction to SQL |
+|         1 | Aarav     | Data Structures     |
+|         1 | Aarav     | Calculus            |
+|         2 | Kiara     | Introduction to SQL |
+|         2 | Kiara     | Python Programming  |
+|         2 | Kiara     | Linear Algebra      |
+|         3 | Devansh   | Introduction to SQL |
+|         3 | Devansh   | Database Management |
+|         3 | Devansh   | Web Development     |
+|         4 | Aadhya    | Data Structures     |
+|         4 | Aadhya    | Calculus            |
+|         5 | Reyansh   | Data Structures     |
+|         5 | Reyansh   | Introduction to SQL |
+|         5 | Reyansh   | Statistics          |
+|         6 | Myra      | Data Structures     |
+|         6 | Myra      | Introduction to SQL |
+|         7 | Ishaan    | Python Programming  |
+|         7 | Ishaan    | Introduction to SQL |
+|         8 | Anvika    | Python Programming  |
+|         8 | Anvika    | Linear Algebra      |
+|         9 | Vihaan    | Database Management |
+|         9 | Vihaan    | Introduction to SQL |
+|        10 | Saanvi    | Database Management |
+|        10 | Saanvi    | Introduction to SQL |
++-----------+-----------+---------------------+
+24 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 12 Query
+mysql> SELECT Student.FirstName, Courses.CourseName
+    -> FROM Student
+    -> INNER JOIN Enrollments ON Student.StudentID = Enrollments.StudentID
+    -> INNER JOIN Courses ON Enrollments.CourseID = Courses.CourseID
+    -> WHERE Courses.CourseID IN (
+    ->     SELECT CourseID
+    ->     FROM Enrollments
+    ->     GROUP BY CourseID
+    ->     HAVING COUNT(StudentID) > 10
+    -> );
+Empty set (0.00 sec)
+
+mysql>
+mysql> -- 13 Query
+mysql> SELECT StudentID, EnrollmentDate, YEAR(EnrollmentDate) AS EnrollmentYear
+    -> FROM Enrollments;
++-----------+----------------+----------------+
+| StudentID | EnrollmentDate | EnrollmentYear |
++-----------+----------------+----------------+
+|         1 | 2021-07-01     |           2021 |
+|         2 | 2022-08-01     |           2022 |
+|         3 | 2020-07-01     |           2020 |
+|         4 | 2023-08-01     |           2023 |
+|         5 | 2021-08-10     |           2021 |
+|         6 | 2022-07-15     |           2022 |
+|         7 | 2020-08-01     |           2020 |
+|         8 | 2023-08-10     |           2023 |
+|         9 | 2021-07-20     |           2021 |
+|        10 | 2022-08-15     |           2022 |
+|         1 | 2021-07-05     |           2021 |
+|         2 | 2022-08-05     |           2022 |
+|         3 | 2020-07-10     |           2020 |
+|         5 | 2021-08-15     |           2021 |
+|         6 | 2022-07-20     |           2022 |
+|         7 | 2020-08-05     |           2020 |
+|         9 | 2021-07-25     |           2021 |
+|        10 | 2022-08-20     |           2022 |
+|         4 | 2023-08-15     |           2023 |
+|         8 | 2023-08-20     |           2023 |
+|         1 | 2021-07-10     |           2021 |
+|         2 | 2022-08-10     |           2022 |
+|         3 | 2020-07-15     |           2020 |
+|         5 | 2021-08-20     |           2021 |
++-----------+----------------+----------------+
+24 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 14 Query
+mysql> SELECT InstructorId, CONCAT(FirstName, ' ', LastName) AS FullName
+    -> FROM Instructors;
++--------------+----------------+
+| InstructorId | FullName       |
++--------------+----------------+
+|            1 | Nirav Shah     |
+|            2 | Mitali Joshi   |
+|            3 | Harshil Mehta  |
+|            4 | Krupa Patel    |
+|            5 | Yashvi Thakkar |
++--------------+----------------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 15 Query
+mysql> SELECT EnrollmentID, StudentID, CourseID, COUNT(StudentID) OVER (ORDER BY EnrollmentID) AS RunningTotal
+    -> FROM Enrollments;
++--------------+-----------+----------+--------------+
+| EnrollmentID | StudentID | CourseID | RunningTotal |
++--------------+-----------+----------+--------------+
+|            1 |         1 |      101 |            1 |
+|            2 |         2 |      101 |            2 |
+|            3 |         3 |      101 |            3 |
+|            4 |         4 |      102 |            4 |
+|            5 |         5 |      102 |            5 |
+|            6 |         6 |      102 |            6 |
+|            7 |         7 |      103 |            7 |
+|            8 |         8 |      103 |            8 |
+|            9 |         9 |      104 |            9 |
+|           10 |        10 |      104 |           10 |
+|           11 |         1 |      102 |           11 |
+|           12 |         2 |      103 |           12 |
+|           13 |         3 |      104 |           13 |
+|           14 |         5 |      101 |           14 |
+|           15 |         6 |      101 |           15 |
+|           16 |         7 |      101 |           16 |
+|           17 |         9 |      101 |           17 |
+|           18 |        10 |      101 |           18 |
+|           19 |         4 |      105 |           19 |
+|           20 |         8 |      106 |           20 |
+|           21 |         1 |      105 |           21 |
+|           22 |         2 |      106 |           22 |
+|           23 |         3 |      107 |           23 |
+|           24 |         5 |      108 |           24 |
++--------------+-----------+----------+--------------+
+24 rows in set (0.00 sec)
+
+mysql>
+mysql> -- 16 Query
+mysql> SELECT StudentID, FirstName, EnrollmentDate,
+    -> CASE
+    ->     WHEN EnrollmentDate < DATE_SUB(CURDATE(), INTERVAL 4 YEAR) THEN 'Senior'
+    ->     ELSE 'Junior'
+    -> END AS StudentStatus
+    -> FROM Student;
++-----------+-----------+----------------+---------------+
+| StudentID | FirstName | EnrollmentDate | StudentStatus |
++-----------+-----------+----------------+---------------+
+|         1 | Aarav     | 2021-06-10     | Senior        |
+|         2 | Kiara     | 2022-07-15     | Senior        |
+|         3 | Devansh   | 2020-06-20     | Senior        |
+|         4 | Aadhya    | 2023-07-10     | Junior        |
+|         5 | Reyansh   | 2021-08-05     | Senior        |
+|         6 | Myra      | 2022-06-12     | Senior        |
+|         7 | Ishaan    | 2020-07-18     | Senior        |
+|         8 | Anvika    | 2023-08-01     | Junior        |
+|         9 | Vihaan    | 2021-06-25     | Senior        |
+|        10 | Saanvi    | 2022-08-10     | Senior        |
++-----------+-----------+----------------+---------------+
+10 rows in set (0.00 sec)
+
+mysql>
